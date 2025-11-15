@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/24"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.battleship.controller.MainController">
+
+    <!-- TOP: Menu -->
+    <top>
+        <MenuBar>
+            <menus>
+                <Menu text="Game">
+                    <items>
+                        <MenuItem fx:id="startMenu" text="Start Game" onAction="#handleStart"/>
+                        <SeparatorMenuItem/>
+                        <MenuItem fx:id="exitMenu" text="Exit" onAction="#handleExit"/>
+                    </items>
+                </Menu>
+                <Menu text="View">
+                    <items>
+                        <CheckMenuItem fx:id="themeToggle" text="Dark Mode" onAction="#handleThemeToggle"/>
+                    </items>
+                </Menu>
+            </menus>
+        </MenuBar>
+    </top>
+
+    <!-- CENTER: Boards -->
+    <center>
+        <HBox spacing="20" alignment="CENTER">
+            <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+            <children>
+                <VBox spacing="10" alignment="CENTER">
+                    <Label text="Your Board"/>
+                    <GridPane fx:id="playerBoard" gridLinesVisible="true"
+                              hgap="2" vgap="2"
+                              style="-fx-background-color: lightblue;"/>
+                </VBox>
+                <VBox spacing="10" alignment="CENTER">
+                    <Label text="Opponent Board"/>
+                    <GridPane fx:id="opponentBoard" gridLinesVisible="true"
+                              hgap="2" vgap="2"
+                              style="-fx-background-color: lightcoral;"/>
+                </VBox>
+            </children>
+        </HBox>
+    </center>
+
+    <!-- BOTTOM: Status and Scores -->
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_LEFT"
+              style="-fx-background-color: #efefef; -fx-padding: 8;">
+            <children>
+                <Label text="Status:"/>
+                <Label fx:id="statusLabel" text="Welcome to Battleship!"/>
+
+                <!-- Scores display -->
+                <Label text="Player Score:"/>
+                <Label fx:id="playerScoreLabel" text="0" style="-fx-font-weight: bold;"/>
+                <Label text=" | "/>
+                <Label text="AI Score:"/>
+                <Label fx:id="aiScoreLabel" text="0" style="-fx-font-weight: bold;"/>
+            </children>
+        </HBox>
+    </bottom>
+
+</BorderPane>

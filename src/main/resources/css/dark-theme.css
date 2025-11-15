@@ -1,0 +1,42 @@
+/* Dark theme base */
+.root {
+  -fx-base: #0b1220;
+  -fx-background: #0b1220;
+  -fx-text-fill: #e5e7eb;
+  -fx-font-size: 14px;
+}
+
+/* Cell base */
+.button.player-cell, .button.opponent-cell {
+  -fx-background-radius: 6;
+  -fx-background-insets: 0;
+  -fx-border-radius: 6;
+  -fx-pref-width: 36;
+  -fx-pref-height: 36;
+  -fx-padding: 0;
+  -fx-font-weight: bold;
+  -fx-font-size: 13px;
+  -fx-text-fill: #e5e7eb;
+}
+
+/* Player vs Opp colors (idle water) */
+.button.player-cell { -fx-background-color: #0e1a2b; -fx-border-color: #1e3a5f; }
+.button.opponent-cell { -fx-background-color: #1a0e0f; -fx-border-color: #4c1d1d; }
+
+/* States */
+.cell-ship {
+  -fx-background-color: #2563eb;  /* blue-600 */
+  -fx-text-fill: white;
+}
+.cell-miss {
+  -fx-background-color: #374151;  /* gray-700 */
+  -fx-text-fill: #e5e7eb;
+}
+.cell-hit {
+  -fx-background-color: #dc2626;  /* red-600 */
+  -fx-text-fill: white;
+}
+.cell-sunk {
+  -fx-background-color: #7f1d1d;  /* deep red */
+  -fx-text-fill: white;
+}
